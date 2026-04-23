@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-background: #111111;
+  --color-on-background: #e2e2e2;
+  --color-surface: #111111;
+  --color-on-surface: #e2e2e2;
+  --color-surface-container: #1c1c1c;
+  --color-surface-container-low: #161616;
+  --color-surface-container-high: #242424;
+  --color-surface-container-highest: #2d2d2d;
+  --color-surface-bright: #333333;
+  --color-outline: #919191;
+  --color-outline-variant: #474747;
+  
+  --color-primary: #534AB7;
+  --color-on-primary: #ffffff;
+  
+  --color-secondary: #c6c6c6;
+  --color-on-secondary: #1a1c1c;
+
+  --color-accent-purple: #534AB7;
+  --color-accent-teal: #1D9E75;
+  --color-accent-amber: #EF9F27;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-on-background font-sans antialiased;
+  }
+}
+
+.glass-effect {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.obsidian-glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
+  backdrop-filter: blur(10px);
+}
+
+.text-glow {
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.custom-radio:checked + label {
+  @apply bg-white text-on-primary;
+}

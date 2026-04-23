@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Information about a user in the GMAT Focus app.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "The unique identifier for the user."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "The user's email address."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "The user's display name."
+        },
+        "photoURL": {
+          "type": "string",
+          "format": "uri",
+          "description": "The user's profile photo URL."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "user"],
+          "description": "The user's role in the application."
+        },
+        "streak": {
+          "type": "number",
+          "description": "The user's current daily streak."
+        },
+        "hearts": {
+          "type": "number",
+          "description": "The user's current heart count."
+        },
+        "xp": {
+          "type": "number",
+          "description": "The user's total experience points."
+        },
+        "accuracy": {
+          "type": "number",
+          "description": "The user's overall accuracy percentage."
+        },
+        "energy": {
+          "type": "number",
+          "description": "The user's current energy level."
+        },
+        "lastActiveDate": {
+          "type": "string",
+          "format": "date",
+          "description": "The date the user was last active (YYYY-MM-DD)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the user profile was created."
+        }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "ErrorLogEntry": {
+      "title": "Error Log Entry",
+      "description": "A mistake logged by a user for review.",
+      "type": "object",
+      "properties": {
+        "section": {
+          "type": "string",
+          "description": "The section (Quant, Verbal, DI)."
+        },
+        "topic": {
+          "type": "string",
+          "description": "The specific topic."
+        },
+        "text": {
+          "type": "string",
+          "description": "The question text."
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "The date the error was logged."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the entry was created."
+        }
+      },
+      "required": ["section", "topic", "text", "date", "createdAt"]
+    },
+    "Session": {
+      "title": "Practice Session",
+      "description": "A practice session completed by a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user who completed the session."
+        },
+        "accuracy": {
+          "type": "number",
+          "description": "The accuracy percentage achieved in the session."
+        },
+        "timeSpent": {
+          "type": "number",
+          "description": "The total time spent in seconds."
+        },
+        "xpEarned": {
+          "type": "number",
+          "description": "The amount of XP earned in the session."
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the session was completed."
+        }
+      },
+      "required": ["userId", "accuracy", "timeSpent", "xpEarned", "completedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Collection of user profiles."
+    },
+    "/users/{userId}/errorLog/{entryId}": {
+      "schema": "ErrorLogEntry",
+      "description": "Subcollection of errors logged by a specific user."
+    },
+    "/sessions/{sessionId}": {
+      "schema": "Session",
+      "description": "Collection of completed practice sessions."
+    }
+  }
+}
